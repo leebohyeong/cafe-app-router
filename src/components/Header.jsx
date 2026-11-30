@@ -1,0 +1,22 @@
+import React from 'react'
+import { NavLink, Link } from 'react-router'
+
+const Header = () => {
+  return (
+    <header className='header'>
+      <h1 className='logo'>
+        <Link to='/'>☕ 오늘의 카페</Link>
+      </h1>
+
+      <nav className='nav'>
+        <NavLink to="/" end>메뉴</NavLink>
+        <NavLink to="/cart">
+          장바구니
+          <span className='badge'>1</span>
+        </NavLink>
+      </nav>
+    </header>
+  )
+}
+
+export default Header
