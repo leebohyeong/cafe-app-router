@@ -1,13 +1,22 @@
 import React, { useState } from 'react'
 import {menus, categories} from '../data/menu'
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 const MenuPage = () => {
 
-    const [category, setCategory] = useState('전체');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const category = searchParams.get('category') || '전체'
+
+    const selectCategory = (c) => {
+      console.log(c);
+      if(c === '전체') {
+        setSearchParams({})
+      } else {
+        setSearchParams({category:c})
+      }
+    }
 
     const showMenus = 
-    
     category == '전체' ? menus : menus.filter((m) => m.category == category)
 
 
@@ -21,7 +30,7 @@ const MenuPage = () => {
           <button 
             key={c} 
             className={c===category ? 'tab active' : 'tab'}
-            onClick={() => setCategory(c)}
+            onClick={() => selectCategory(c)}
             >
               {c}
             </button>
@@ -29,7 +38,7 @@ const MenuPage = () => {
       </div>
       <ul className="menu-grid">
         {showMenus.map((m) => (
-          <li key={m.id}>
+          <li key={m.id} className='menu-card'>
             <Link to={`/menu/${m.id}`}>
                 <p className="image" style={{backgroundColor:m.color}}>
                 {m.emoji}
