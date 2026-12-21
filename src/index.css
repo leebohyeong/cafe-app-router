@@ -5,20 +5,20 @@
 
 :root {
   /* 색 */
-  --color-primary: #7C3AED;      /* 보라: 버튼, 가격, 선택된 탭 */
-  --color-primary-dark: #6D28D9; /* 버튼에 마우스를 올렸을 때 */
-  --color-text: #1F1F2E;         /* 기본 글자 */
-  --color-sub: #475569;          /* 메뉴, 탭 글자 */
-  --color-muted: #64748B;        /* 설명 글자 */
-  --color-disabled: #CBD5E1;     /* 누를 수 없는 버튼 */
-  --color-line: #E2E8F0;         /* 테두리 */
-  --color-bg: #F8FAFC;           /* 앱 화면 배경 */
-  --color-outside: #E2E8F0;      /* 앱 바깥 배경 */
-  --color-white: #FFFFFF;
+  --color-primary: #7c3aed; /* 보라: 버튼, 가격, 선택된 탭 */
+  --color-primary-dark: #6d28d9; /* 버튼에 마우스를 올렸을 때 */
+  --color-text: #1f1f2e; /* 기본 글자 */
+  --color-sub: #475569; /* 메뉴, 탭 글자 */
+  --color-muted: #64748b; /* 설명 글자 */
+  --color-disabled: #cbd5e1; /* 누를 수 없는 버튼 */
+  --color-line: #e2e8f0; /* 테두리 */
+  --color-bg: #f8fafc; /* 앱 화면 배경 */
+  --color-outside: #e2e8f0; /* 앱 바깥 배경 */
+  --color-white: #ffffff;
 
   /* 크기 */
-  --app-width: 420px;            /* 앱 화면 폭 (폰 한 대) */
-  --space-page: 20px;            /* 화면 왼쪽·오른쪽 여백 */
+  --app-width: 420px; /* 앱 화면 폭 (폰 한 대) */
+  --space-page: 20px; /* 화면 왼쪽·오른쪽 여백 */
 
   /* 둥근 모서리 */
   --radius-sm: 12px;
@@ -31,13 +31,51 @@
   --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: "Noto Sans KR", sans-serif;
   background-color: var(--color-outside);
   color: var(--color-text);
 }
-a { color: inherit; text-decoration: none; }
-ul { list-style: none; margin: 0; padding: 0; }
-button { font-family: inherit; cursor: pointer; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.qty.small {
+  gap: 8px;
+  margin-top: 6px;
+
+  button {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+  span {
+    min-width: 18px;
+    font-size: 15px;
+  }
+}
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
